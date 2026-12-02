@@ -182,9 +182,10 @@ const Deck = (() => {
       const r = e.clientX / window.innerWidth; if (r < 0.18) prevStep(); else nextStep();
     });
     window.addEventListener('wheel', e => { const now = Date.now(); if (now < wheelLock || Math.abs(e.deltaY) < 12) return; if ($('#overview').classList.contains('open')) return; wheelLock = now + 750; if (e.deltaY > 0) nextStep(); else prevStep(); }, { passive: true });
-    let tx = 0, ty = 0;
-    window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-    window.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) nextStep(); else prevStep(); } }, { passive: true });
+    let tx = 0, ty = 0, tskip = false;
+    // A swipe that starts on a control (slider, preset button, link) or with the overview open is not slide navigation.
+    window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; const t = e.target; tskip = !!(t && t.closest && t.closest('[data-noswipe],input,button,a')) || $('#overview').classList.contains('open'); }, { passive: true });
+    window.addEventListener('touchend', e => { if (tskip) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) nextStep(); else prevStep(); } }, { passive: true });
     const wake = () => { document.body.style.cursor = ''; clearTimeout(idleT); idleT = setTimeout(() => { document.body.style.cursor = 'none'; }, 3200); };
     window.addEventListener('pointermove', wake); wake();
     document.querySelectorAll('input[type=range]').forEach(i => i.addEventListener('pointerup', () => i.blur()));

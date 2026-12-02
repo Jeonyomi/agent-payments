@@ -270,7 +270,7 @@
       o1.textContent = perSec < 100 ? perSec.toFixed(1) : big(perSec, 1); o2.textContent = '$' + big(usd, 1);
       o1.classList.toggle('hot', perSec >= VISA_S); o2.classList.toggle('hot', usd >= 18e12);
       $('#c-o1s').textContent = big(agents * perDay, 1) + ' payments a day'; $('#c-o2s').textContent = '$' + big(usd / 365, 1) + ' a day';
-      setBar(1, perSec / VISA_S); setBar(2, perSec / ALL_S); setBar(3, usd / 18e12); setBar(4, usd / 120e12); setBar(5, usd / 719e12);
+      setBar(1, perSec / VISA_S); setBar(2, perSec / ALL_S); setBar(3, usd / 18e12); setBar(4, usd / 128e12); setBar(5, usd / 719e12);
       const heat = Math.max(0, Math.min(1, Math.log10(perSec + 1) / 9));
       if (Deck.current && Deck.current.id === 's-calc') { Engine.params({ traffic: 0.04 + 0.96 * heat * heat, speed: 0.5 + heat * 2.6 }); Engine.goal({ alpha: 0.34 + 0.5 * heat }); }
       if (fromUser) btns.forEach(b => b.classList.remove('on'));

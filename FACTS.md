@@ -66,3 +66,13 @@ Each line: value | source | date of the figure. "via" = read through a secondary
 - StanChart quoted "~$309B" on Oct 14 with a different tracker; Allium $305B on Sep 30.
 - "Volume" differs by methodology: Visa/Allium adjusted ($1.79T/month), Allium "payments" ($482B/9 months), McKinsey ($390B/yr), Chainalysis ($28T/yr), StanChart raw ($19T/month). Each figure is labeled with its source.
 - World GDP figure not re-fetched (IMF API 403) -> shown as "~$120T".
+
+## Public build, 2026-12-02 (second session)
+
+Checked again before the deck went online. Everything above is the ledger as written on 2026-12-01.
+
+- World GDP, current prices: 2026 = $128.0T (128,003.776 bn), 2025 = $118.5T (118,485.328 bn) | IMF World Economic Outlook database, October 2026, series NGDPD, world aggregate (last modified 2026-10-08) | read from the IMF DataMapper API on 2026-12-02. The calculator benchmark and the note on the sources slide changed from "about $120 trillion" to "about $128 trillion".
+- Machine-economy preset: $365T a year / $128T = 2.9x world GDP (3.0x against $120T)  [computed]
+- McKinsey for AT&T: the first paragraph of The Economist, "Cutting the cord" (1999-10-07), gives "about 900,000" as the forecast for cellular phones in use in the world at the turn of the century | read on 2026-12-02 in a search-result excerpt of the article; the article page was not opened. The 109 million US subscribers in 2000 is the figure quoted by the New York Times (2013-09-02) and others; CTIA's own table was not opened.
+- MCP registry: the slide's 46,200 servers on 2026-10-19 still rests on the secondary roundup. Counts of the official registry published by others, seen on 2026-12-02 in search-result excerpts, are of the same size: 47,267 active servers on 2026-10-21 and 52,702 on 2026-10-31. The starting figure of about 2,000 for November 2025 was not confirmed.
+- Not re-fetched: MiCA application date (2024-06-30) and the start of Japan's regime (June 2023).

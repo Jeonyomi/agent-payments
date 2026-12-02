@@ -1,10 +1,16 @@
 """Assemble the single-file deck.
-Usage: python -I build.py <workdir> <out.html>
+
+Usage: python -I build.py <workdir> <out.html> [--stamp "YYYY-MM-DD HH:MM"]
+
+Inlines the CSS, the scripts, the fonts (base64 woff2) and the chart data into
+one HTML file. The public address and the repository address come from
+<workdir>/site.json. With --stamp the build time written into the file is the
+given text, so a rebuild can be compared byte for byte with an earlier build.
 """
 import sys, os, base64, json, datetime, re
 
 def read(p):
-    return open(p, encoding="utf-8").read()
+    return open(p, encoding="utf-8", newline="").read()
 
 def font_face(work):
     f = os.path.join(work, "fonts")
@@ -26,10 +32,24 @@ def font_face(work):
     return "\n".join(out)
 
 def main():
-    work, out = sys.argv[1], sys.argv[2]
+    args = sys.argv[1:]
+    stamp = None
+    if "--stamp" in args:
+        i = args.index("--stamp")
+        stamp = args[i + 1]
+        del args[i:i + 2]
+    work, out = args[0], args[1]
+    if stamp is None:
+        stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d", stamp):
+        sys.exit("stamp must look like 2026-12-02 11:30")
     src = os.path.join(work, "src")
     tpl = read(os.path.join(src, "index.template.html"))
     data = json.load(open(os.path.join(work, "data", "deck_data.json"), encoding="utf-8"))
+    site = json.load(open(os.path.join(work, "site.json"), encoding="utf-8"))
+    for key in ("url", "repo"):
+        if not re.fullmatch(r"https://[A-Za-z0-9./_-]+", site[key]) or site[key].endswith("/"):
+            sys.exit(f"site.json {key} must be an https address without a trailing slash")
     parts = {
         "FONTS": font_face(work),
         "CSS": read(os.path.join(src, "styles.css")),
@@ -38,7 +58,9 @@ def main():
         "ENGINE": read(os.path.join(src, "engine.js")),
         "DECK": read(os.path.join(src, "deck.js")),
         "FX": read(os.path.join(src, "fx.js")),
-        "BUILD": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "BUILD": stamp,
+        "SITE": site["url"],
+        "REPO": site["repo"],
     }
     html = tpl
     for k, v in parts.items():
@@ -49,10 +71,12 @@ def main():
     for name in ("ENGINE", "DECK", "FX"):
         if "</script" in parts[name].lower():
             print("WARN </script> inside", name)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if "\r" in html:
+        sys.exit("a source file has CR line endings; the build must be LF only")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, "w", encoding="utf-8", newline="\n").write(html)
     n_slides = len(re.findall(r'<section class="slide', parts["SLIDES"]))
-    print(f"built {out}: {len(html.encode('utf-8'))/1024:.0f} KB, {n_slides} slides")
+    print(f"built {out}: {len(html.encode('utf-8'))/1024:.0f} KB, {n_slides} slides, stamp {stamp}")
 
 if __name__ == "__main__":
     main()
