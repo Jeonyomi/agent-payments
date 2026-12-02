@@ -4,9 +4,9 @@ A 23-slide animated deck about stablecoins and payments made by software agents.
 
 **Open the deck: https://agent-payments-omega.vercel.app/**
 
-[![Title slide of the deck](public/og.png)](https://agent-payments-omega.vercel.app/)
+[![Title slide of the deck](public/og.png)](https://agent-payments-explosion.vercel.app/)
 
-Add `#` and a slide number to the address to open on that slide. The calculator is slide 17: https://agent-payments-omega.vercel.app/#17
+Add `#` and a slide number to the address to open on that slide. The calculator is slide 17: https://agent-payments-explosion.vercel.app/#17
 
 ## The prompt
 
