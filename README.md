@@ -2,7 +2,7 @@
 
 A 23-slide animated deck about stablecoins and payments made by software agents. An AI agent wrote it from one prompt.
 
-**Open the deck: https://agent-payments-omega.vercel.app/**
+**Open the deck: https://agent-payments-explosion.vercel.app/**
 
 [![Title slide of the deck](public/og.png)](https://agent-payments-explosion.vercel.app/)
 
