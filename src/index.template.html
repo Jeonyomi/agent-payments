@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Agent Payment Explosion</title>
+<meta name="description" content="Stablecoins, software buyers, and the end of human-speed money. December 2026.">
+<meta name="color-scheme" content="dark">
+<!--
+  The Agent Payment Explosion · single-file presentation · built {{BUILD}}
+  Keys: arrows / space = advance, G = overview, F = fullscreen, S = sound, Home / End.
+  Fonts embedded under the SIL Open Font License 1.1: Archivo (Omnibus-Type),
+  Instrument Serif (Instrument), JetBrains Mono (JetBrains). Land outline: Natural Earth (public domain).
+  No network requests are made.
+-->
+<style>
+{{FONTS}}
+{{CSS}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ar" viewBox="0 0 32 20"><path d="M1 10h28M21 2l9 8-9 8"/></symbol></svg>
+<canvas id="gl"></canvas>
+<div id="fallback"></div>
+<div id="vignette"></div>
+<div id="scrim"></div>
+
+<main id="stage">
+  <div class="chrome c-tl hide"><i></i><span>Agent payment explosion</span></div>
+  <div class="chrome c-tr hide"></div>
+  <div class="chrome c-br"></div>
+  <div id="progress"></div>
+  <div id="act"><i></i><div class="in-w"><div class="a-n"></div><div class="a-t"></div></div></div>
+{{SLIDES}}
+</main>
+
+<div id="grain"></div>
+<div id="flash"></div>
+<div id="help">arrows or space: advance &nbsp;·&nbsp; G: overview &nbsp;·&nbsp; F: fullscreen &nbsp;·&nbsp; S: sound</div>
+<div id="toast"></div>
+<div id="overview"><h5>Overview · click a slide · Esc to close</h5><div class="grid"></div></div>
+
+<script>
+window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push((e.message || 'error') + ' @' + (e.lineno || 0) + ':' + (e.colno || 0)); });
+const DATA = {{DATA}};
+</script>
+<script>
+{{ENGINE}}
+</script>
+<script>
+{{DECK}}
+</script>
+<script>
+{{FX}}
+</script>
+<script>
+(function boot() {
+  let started = false;
+  function go() {
+    if (started) return; started = true;
+    Engine.init(document.getElementById('gl'), DATA.land);
+    Deck.start();
+    const warm = ['t402', 'swell', 'calm', 'ring', 'globe', 'pipes', 'swarm', 'stack', 'roadsThin', 'warp', 'curve', 'shards', 'nova'];
+    let i = 0; const next = () => { if (i < warm.length) { Engine.preload([warm[i++]]); setTimeout(next, 120); } }; setTimeout(next, 1800);
+  }
+  const want = ['900 100px Archivo', '400 100px Archivo', 'italic 100px "Instrument Serif"', '500 20px "JetBrains Mono"'];
+  if (document.fonts && document.fonts.load) Promise.all(want.map(f => document.fonts.load(f))).then(go, go); else go();
+  setTimeout(go, 2500);
+})();
+</script>
+</body>
+</html>
