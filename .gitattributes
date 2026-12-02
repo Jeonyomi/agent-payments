@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+# Single-file builds are kept byte for byte.
+original/deck.html -text
+public/index.html -text

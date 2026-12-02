@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tool versions
+        run: node --version && python3 --version
+      - name: Scripts parse and public/index.html is the build of the sources
+        run: bash tools/check.sh
+      - name: original/deck.html is unchanged
+        run: echo "d7cbe2c3617d4f2dce16ba72cc52cfad520ccafd8ef61d9355ac754ae3144e85  original/deck.html" | sha256sum -c -

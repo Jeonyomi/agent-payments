@@ -1,0 +1,18 @@
+# Vercel link metadata and local environment files
+.vercel
+.env*
+
+# scratch output of tools/check.sh
+.build-check/
+
+# raw downloads used once to derive data/deck_data.json, and local captures
+raw-*/
+data/*_20*.json
+shots/
+dist/
+
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
